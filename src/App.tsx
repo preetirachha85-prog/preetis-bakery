@@ -847,7 +847,7 @@ function App() {
     if (existing >= 0) return prev.map((item, i) => i === existing ? { ...item, quantity: item.quantity + 1 } : item)
     return [...prev, { product, quantity: 1, variant, addons }]
   })
-  return <BrowserRouter><div className="min-h-screen bg-[#fffaf5]"><Header cartCount={cart.reduce((n, item) => n + item.quantity, 0)}/><Routes>
+  return <BrowserRouter basename={import.meta.env.PROD ? import.meta.env.BASE_URL.replace(/\/$/, '') : '/'}>
     <Route path="/" element={<Home onAdd={add}/>}/>
     <Route path="/products/:category" element={<Home onAdd={add}/>}/>
     <Route path="/cart" element={<Cart items={cart} setItems={setCart}/>}/>
